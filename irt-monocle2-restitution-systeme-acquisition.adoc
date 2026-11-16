@@ -1,0 +1,38 @@
+= IRT Monocle 2 : restitution du système d'acquisition
+:author: Prénom Nom
+:revdate: 2026-11-17
+:imagesdir: images
+:icons: font
+:source-highlighter: highlight.js
+// Pas de ligne vide dans l'en-tête : elle le termine, et les attributs suivants
+// ne seraient plus pris en compte (thème, pied de page...).
+:slides-theme: phalanx-training
+// Texte affiché devant le titre dans le pied de page
+:footer-prefix: Formation …
+// L'adresse suit la slide en cours : rafraîchir la page garde la position.
+:revealjs_hash: true
+
+// Rendu :
+//   npm run dev     aperçu live dans le navigateur
+//   npm run bundle  fichier unique à présenter : dist/irt-monocle2-restitution-systeme-acquisition.html
+
+// Chaque "==" titré est un intercalaire de section, lettré A, B, C… (ne pas taper la lettre).
+// Les "===" qui suivent sont les slides de la section, numérotées A.1, A.2…
+
+== Contexte
+
+=== Objectifs
+
+[%step]
+* Premier point
+* Deuxième point
+
+== Système d'acquisition
+
+=== Architecture
+
+Contenu à venir.
+
+== !
+
+Merci{nbsp}!
