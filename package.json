@@ -1,0 +1,15 @@
+{
+  "name": "presentation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Présentation AsciiDoc → reveal.js (thèmes maison @iolas/slides-themes).",
+  "scripts": {
+    "dev": "slides dev --open",
+    "build": "slides build",
+    "bundle": "slides bundle",
+    "themes": "slides themes"
+  },
+  "devDependencies": {
+    "@iolas/slides-themes": "github:MathieuR-Iolas/asciidoc-slides-themes#semver:^1.1.0"
+  }
+}

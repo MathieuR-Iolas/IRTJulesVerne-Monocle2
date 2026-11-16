@@ -1,0 +1,37 @@
+{
+  "version": "2.0.0",
+  // Portable Node.js installed by setup.cmd, first in the PATH of every task
+  "windows": {
+    "options": {
+      "env": { "PATH": "${env:LOCALAPPDATA}\slides-toolchain\node;${env:PATH}" }
+    }
+  },
+  "tasks": [
+    {
+      "label": "Slides: live preview",
+      "type": "shell",
+      "command": "npm run dev",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Slides: single file (dist/)",
+      "type": "shell",
+      "command": "npm run bundle",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Slides: update themes (within the declared range)",
+      "type": "shell",
+      "command": "npm update @iolas/slides-themes",
+      "problemMatcher": []
+    },
+    {
+      "label": "Slides: setup (portable Node.js + npm ci)",
+      "type": "shell",
+      "command": "${workspaceFolder}\setup.cmd",
+      "problemMatcher": []
+    }
+  ]
+}

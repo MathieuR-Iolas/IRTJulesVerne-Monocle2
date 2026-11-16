@@ -1,0 +1,80 @@
+# Builds the single-file presentation(s) on every push and keeps them as a downloadable
+# artifact. On a tag (e.g. v1, 2026-12-luge), creates a GitHub release with them attached:
+# the archived file no longer depends on the themes nor on the toolchain.
+#
+# The themes repository is private: this workflow needs the SLIDES_THEMES_TOKEN secret
+# (see docs/CI.md). Without it, the "bundle" job is skipped, not failed: presenting only
+# needs "npm run bundle" on a local machine.
+name: Slides
+
+on:
+  push:
+    branches: [main]
+    tags: ['*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.secret.outputs.enabled }}
+    steps:
+      - id: secret
+        env:
+          TOKEN: ${{ secrets.SLIDES_THEMES_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=CI disabled::No SLIDES_THEMES_TOKEN secret: single-file build skipped (see docs/CI.md)."
+          fi
+
+  bundle:
+    needs: check
+    if: needs.check.outputs.enabled == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      # persist-credentials: false, otherwise checkout leaves an http.extraheader with this
+      # repository's GITHUB_TOKEN in .git/config; git (run by npm from this folder) would send
+      # it instead of SLIDES_THEMES_TOKEN and get "Repository not found" on the themes.
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # The lockfile records the themes as git+ssh://git@github.com/...: rewrite to https
+      # with the read-only token, then check the access before "npm ci" for a clear error.
+      - name: Access to the private themes repository
+        env:
+          TOKEN: ${{ secrets.SLIDES_THEMES_TOKEN }}
+          THEMES_REPO: MathieuR-Iolas/asciidoc-slides-themes
+        run: |
+          TOKEN="$(printf '%s' "$TOKEN" | tr -d '[:space:]')"
+          git config --global --add url."https://x-access-token:${TOKEN}@github.com/".insteadOf "ssh://git@github.com/"
+          git config --global --add url."https://x-access-token:${TOKEN}@github.com/".insteadOf "git@github.com:"
+          if ! git ls-remote --exit-code "ssh://git@github.com/${THEMES_REPO}.git" HEAD > /dev/null; then
+            echo "::error title=No access to ${THEMES_REPO}::SLIDES_THEMES_TOKEN is refused. Check the token (docs/CI.md): not expired; Resource owner = MathieuR-Iolas (not another account); Repository access = Only select repositories, with asciidoc-slides-themes; Contents = Read-only. Then update the secret."
+            exit 1
+          fi
+
+      - run: npm ci
+      - run: npx slides version
+      - run: npm run bundle
+      - uses: actions/upload-artifact@v6
+        with:
+          name: slides
+          path: dist/*.html
+
+      - name: GitHub release with the single-file presentation(s)
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes dist/*.html

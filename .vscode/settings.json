@@ -1,0 +1,9 @@
+{
+  // Portable Node.js installed by setup.cmd, first in the PATH of the integrated terminal
+  "terminal.integrated.env.windows": {
+    "PATH": "${env:LOCALAPPDATA}\slides-toolchain\node;${env:PATH}"
+  },
+  "files.exclude": {
+    "**/public": true
+  }
+}

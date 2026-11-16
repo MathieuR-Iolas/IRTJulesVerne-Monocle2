@@ -1,0 +1,63 @@
+= Titre de la présentation
+:author: Prénom Nom
+:revdate: 2026-11-13
+:imagesdir: images
+:icons: font
+:source-highlighter: highlight.js
+// Pas de ligne vide dans l'en-tête : elle le termine, et les attributs suivants
+// ne seraient plus pris en compte (thème, pied de page...).
+// Thème maison : iolas-luge (cadre 16:9), phalanx-training ou iolas1. Liste : npm run themes
+:slides-theme: iolas-luge
+// Texte affiché devant le titre dans le pied de page
+:footer-prefix: Équipe
+// L'adresse suit la slide en cours (presentation.html#/_conclusion) : rafraîchir la page
+// garde la position, et l'adresse copiée ouvre la présentation à cette slide.
+:revealjs_hash: true
+
+// Rendu :
+//   npm run dev     aperçu live dans le navigateur
+//   npm run bundle  fichier unique à présenter : dist/presentation.html
+
+// Un "==" ouvre une section (intercalaire), un "===" une slide de cette section.
+
+== Première partie
+
+=== Une slide à puces
+
+* Premier point
+* Deuxième point
+* Troisième point
+
+[.notes]
+--
+Notes de l'orateur : touche `S` pendant la présentation.
+--
+
+=== Apparition progressive
+
+[%step]
+* Ce point apparaît au premier clic
+* Celui-ci au deuxième
+
+=== Du code
+
+[source,json]
+----
+{
+  "nom": "exemple",
+  "valeur": 42
+}
+----
+
+== Deuxième partie
+
+=== Une image
+
+// Déposer les images dans le dossier images/ ; le SVG reste net au projecteur.
+// image::schema.svg[Schéma,width=800]
+
+Les images vont dans le dossier `images/`.
+
+=== Conclusion
+
+Merci{nbsp}!
