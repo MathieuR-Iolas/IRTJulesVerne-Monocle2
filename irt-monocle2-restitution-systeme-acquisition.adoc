@@ -1,4 +1,4 @@
-= Monocle 2{nbsp}: pré-étude du système d'acquisition
+= Monocle 2{nbsp}: Pré-étude du système d'acquisition
 :author: Mathieu Reyrolle
 :revdate: 2026-11-17
 :nnbsp: &#8239;
@@ -10,6 +10,8 @@
 :slides-theme: phalanx-training
 // Texte affiché devant le titre dans le pied de page
 :footer-prefix: IRT Jules Verne
+// Numérotation des sections : letters (A, B…, par défaut), numbers (1, 2…) ou none
+:section-numbering: numbers
 // L'adresse suit la slide en cours : rafraîchir la page garde la position.
 :revealjs_hash: true
 
@@ -17,8 +19,9 @@
 //   npm run dev     aperçu live dans le navigateur
 //   npm run bundle  fichier unique à présenter : dist/irt-monocle2-restitution-systeme-acquisition.html
 
-// Chaque "==" titré est un intercalaire de section, lettré A, B, C… (ne pas taper la lettre).
-// Les "===" qui suivent sont les slides de la section, numérotées A.1, A.2…
+// Chaque "==" titré est un intercalaire de section, numéroté 1, 2, 3… (ne pas taper le numéro).
+// [appendix] au-dessus d'un "==" en fait une annexe : « Annexe A », hors numérotation.
+// Les "===" qui suivent sont les slides de la section, numérotées 1.1, 1.2…
 // Schémas : images/*.drawio.svg, à éditer avec draw.io (le diagramme est embarqué dans le SVG).
 
 == Choix de la plateforme
@@ -56,6 +59,11 @@ L'effort de développement peut être reporté sur l'interface et la maintenabil
 * Le concentrateur OPC UA central de MONOCLE consomme ces mesures.
 * Côté logiciel{nbsp}: de la configuration, et une passerelle de quelques lignes.
 
+[.notes]
+--
+Le matériel est conçu et fabriqué en Europe, ce qui ne gâche rien.
+--
+
 == Architecture proposée
 
 Un contrôleur central, quatre satellites EtherCAT en deux branches.
@@ -86,13 +94,13 @@ image::architecture-config-controleur.drawio.svg[Modules du contrôleur,height=4
 |8{nbsp}entrées 4-20{nbsp}mA
 
 |ED1008
-|arrêt d'urgence…
+|Arrêt d'urgence (relecture)
 
 |ED2008
-|buzzer, verrine
+|Buzzer, verrine
 
 |EK1122
-|un port par branche
+|Un port par branche
 |===
 --
 
@@ -142,10 +150,11 @@ Usage préconisé{nbsp}: injecter un échelon de chauffe et vérifier la répons
 
 * Chauffe sous environ 12{nbsp}V, un patch par satellite.
 * Piste à valider avec Beckhoff{nbsp}: alimentation 12{nbsp}V dédiée, étage de puissance (relais statique, MOSFET), commandé par une sortie numérique (PWM) ou analogique.
-* À obtenir sur le patch{nbsp}: courant et puissance de chauffe, régulation, isolement, sécurité.
+* À éclaircir{nbsp}: courant et puissance de chauffe, régulation, isolement, sécurité.
 * Non compris dans le budget actuel.
 
-*Quel usage le client final veut-il faire du réchauffeur{nnbsp}?*
+[%step]
+*Quel usage voulez-vous faire du réchauffeur{nnbsp}?*
 
 === Parenthèse{nbsp}: le capteur NG
 
@@ -159,19 +168,19 @@ Besoin{nbsp}: une voie de type pont de Wheatstone par satellite, capteur à 3{nb
 
 |ELM3702
 |2
-|tous ponts, mV et TC{nbsp}: un 2^e^ ELM3702, comme le Hukx
+|Tous ponts, mV et TC{nbsp}: un 2^e^ ELM3702, comme le Hukx
 
 |ELM3704
 |4
-|même famille, pas de quart de pont 1{nnbsp}000{nbsp}Ω
+|Même famille, pas de quart de pont 1{nnbsp}000{nbsp}Ω
 
 |ELM3504
 |4
-|seul à couvrir le quart de pont 1{nnbsp}000{nbsp}Ω
+|Seul à couvrir le quart de pont 1{nnbsp}000{nbsp}Ω
 
 |EL3351
 |1
-|pont complet seulement{nbsp}: à éviter
+|Pont complet seulement
 |===
 
 Laissé de côté{nbsp}: module à ajouter quand on connaîtra le capteur.
@@ -185,6 +194,7 @@ Laissé de côté{nbsp}: module à ajouter quand on connaîtra le capteur.
 ** TC1000 (ADS){nbsp}: communication ADS{nnbsp};
 ** TC1200 (PLC){nbsp}: niveau de plateforme exact à lire sur l'offre{nnbsp};
 ** TF6100 (OPC UA){nbsp}: serveur, client, configurateur et passerelle.
+* Dongle matériel sous forme de module, dans lequel sont inscrites les licences.
 
 === Budget estimatif
 
@@ -217,9 +227,9 @@ Matériel sur rail DIN, à intégrer dans des coffrets.
 === Des coffrets à réaliser
 
 * Accès aux branchements des capteurs, depuis la façade.
-* Satellites transportables d'une pièce à l'autre.
+* Satellites transportables.
 * Réalisation envisagée chez Testelec{nbsp}: coût non estimé à ce stade.
-* Besoins électriques{nbsp}: environ 30{nbsp}W par satellite, 20{nbsp}W pour le contrôleur (matériel Beckhoff seul).
+* Besoins électriques{nbsp}: ordre de grandeur 30{nbsp}W par satellite, 20{nbsp}W pour le contrôleur (matériel Beckhoff seul).
 * Pas encore comptée{nbsp}: l'alimentation des conditionneurs Keyence, a priori par les satellites.
 
 === Alimentation{nbsp}: les pistes
@@ -231,20 +241,20 @@ Matériel sur rail DIN, à intégrer dans des coffrets.
 |Limites
 
 |*Secteur par coffret*
-|simple à mettre en œuvre
-|un câble secteur et un bloc 24{nbsp}V par coffret
+|Simple à mettre en œuvre
+|Un câble secteur et un bloc 24{nbsp}V par coffret
 
 |*230{nbsp}V le long de l'EtherCAT*
-|une seule arrivée secteur
+|Une seule arrivée secteur
 |50{nbsp}Hz près du réseau, courant chaîné entre coffrets
 
 |*24{nbsp}V continu le long de l'EtherCAT*
-|ni bloc ni 230{nbsp}V dans les satellites
-|gros bloc central, fusible par satellite, boucles de masse
+|Ni transformateur ni 230{nbsp}V dans le satellite
+|Gros bloc central, un fusible par satellite, masses à maîtriser
 
 |*Batterie*
-|secours ou source principale
-|autonomie à fixer (12 à 24{nbsp}h{nnbsp}?), recharge entre deux essais
+|Secours ou source principale
+|Autonomie à fixer (12 à 24{nbsp}h{nnbsp}?), recharge entre deux essais
 |===
 
 === PoE{nbsp}: piste écartée
@@ -252,7 +262,9 @@ Matériel sur rail DIN, à intégrer dans des coffrets.
 * EtherCAT ne traverse pas un switch PoE standard{nbsp}: il faut un injecteur par satellite dans le coffret du contrôleur, et un splitter dans chaque satellite.
 * La topologie en étoile devient obligatoire.
 * Seul le niveau de puissance le plus élevé (802.3bt) laisse une marge confortable sur le budget de puissance.
-* Conclusion{nbsp}: plus simple de tirer un câble d'alimentation à côté d'un RJ45 standard.
+
+[%step]
+*Conclusion{nbsp}: plus simple de tirer un câble d'alimentation à côté d'un RJ45 standard.*
 
 === Secteur par coffret{nbsp}: privilégié, à discuter
 
@@ -260,7 +272,7 @@ Matériel sur rail DIN, à intégrer dans des coffrets.
 * Chaque coffret étant alimenté seul, la question de l'étoile se repose{nbsp}:
 ** en chaîne, la perte d'un satellite coupe ceux qui le suivent{nnbsp};
 ** en étoile, chaque satellite a sa propre ligne depuis le contrôleur{nnbsp};
-** le contrôleur offre alors autant de ports EtherCAT que de satellites.
+** le contrôleur doit exposer autant de ports EtherCAT que de satellites.
 * À mettre au regard des pièces plus grandes à venir, avec davantage de satellites.
 
 === Connectique en façade du contrôleur
@@ -298,26 +310,30 @@ image::facade-satellite.drawio.svg[Façade d'un satellite{nbsp}: thermocouples, 
 
 Points à trancher avec l'IRT Jules Verne.
 
-=== ATEX{nbsp}: à confirmer
+=== ATEX{nbsp}: question soulevée par Beckhoff
 
 * Beckhoff a signalé l'enjeu ATEX lié aux solvants de la résine.
-* Le client n'a jamais abordé le sujet, mais des vapeurs d'acétone ont été senties lors d'une visite.
-* Du matériel certifié ATEX existe au catalogue Beckhoff.
-* Un matériel certifié ne rend pas pour autant l'installation conforme.
-* Appréciation actuelle{nbsp}: précaution probablement non indispensable.
+** du matériel certifié ATEX existe au catalogue Beckhoff.
+** un matériel certifié ne rend pas pour autant l'installation conforme.
+* NG n'a jamais abordé le sujet, mais des vapeurs d'acétone ont été senties lors d'une visite.
+* Appréciation actuelle{nbsp}: précaution probablement non indispensable{nnbsp}?
 
+[%step]
 *ATEX est-il un enjeu pour ce système{nnbsp}?*
 
 === Points à trancher
 
+[%step]
 * Alimentation des satellites{nbsp}: secteur dans chaque coffret{nnbsp}?
-* Topologie{nbsp}: chaîne ou étoile, selon la taille des pièces à venir{nnbsp}?
-* Pression et débit{nbsp}: conditionneurs Keyence alimentés par les satellites{nnbsp}?
+* Topologie{nbsp}: daisy chain sur deux branches{nnbsp}?
+* Pression et débit{nbsp}: conditionneurs alimentés par les satellites{nnbsp}?
+* Façade{nbsp}: type de prises thermocouples, connecteur du capteur Hukx{nnbsp}?
 * Réchauffeur Hukx{nbsp}: quel usage au-delà de l'échelon de vérification{nnbsp}?
 * Capteur NG{nbsp}: fiche technique (type de pont, résistance, alimentation, sensibilité){nnbsp}?
-* Façade{nbsp}: type de prises thermocouples, connecteur du capteur Hukx{nnbsp}?
 
-== Annexe{nbsp}: capteur de flux thermique
+
+[appendix]
+== Capteur de flux thermique
 
 Principe de fonctionnement du capteur Hukx.
 
