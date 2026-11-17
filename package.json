@@ -10,6 +10,6 @@
     "themes": "slides themes"
   },
   "devDependencies": {
-    "@iolas/slides-themes": "github:MathieuR-Iolas/asciidoc-slides-themes#semver:^1.1.0"
+    "@iolas/slides-themes": "github:MathieuR-Iolas/asciidoc-slides-themes#semver:^1.2.0"
   }
 }
