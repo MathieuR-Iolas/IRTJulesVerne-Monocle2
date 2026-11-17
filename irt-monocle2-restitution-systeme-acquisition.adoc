@@ -1,6 +1,7 @@
-= IRT Monocle 2 : restitution du système d'acquisition
+= Monocle 2 : pré-étude du système d'acquisition
 :author: Prénom Nom
 :revdate: 2026-11-17
+:nnbsp:  
 :imagesdir: images
 :icons: font
 :source-highlighter: highlight.js
@@ -8,7 +9,7 @@
 // ne seraient plus pris en compte (thème, pied de page...).
 :slides-theme: phalanx-training
 // Texte affiché devant le titre dans le pied de page
-:footer-prefix: Formation …
+:footer-prefix: IRT Jules Verne
 // L'adresse suit la slide en cours : rafraîchir la page garde la position.
 :revealjs_hash: true
 
@@ -18,20 +19,295 @@
 
 // Chaque "==" titré est un intercalaire de section, lettré A, B, C… (ne pas taper la lettre).
 // Les "===" qui suivent sont les slides de la section, numérotées A.1, A.2…
+// Schémas : images/*.drawio.svg, à éditer avec draw.io (le diagramme est embarqué dans le SVG).
 
-== Contexte
+== Pourquoi Beckhoff plutôt que NI
 
-=== Objectifs
+Deux options étudiées{nbsp}: matériel NI et matériel Beckhoff.
 
-[%step]
-* Premier point
-* Deuxième point
+=== Deux critères décisifs
 
-== Système d'acquisition
+[cols="2,3,3",options="header"]
+|===
+|
+|NI
+|Beckhoff
 
-=== Architecture
+|*Coût*
+|≈{nbsp}5{nbsp}k€ pour le seul contrôleur (cRIO et modules)
+|≈{nbsp}4,4{nbsp}k€ avec les 4{nbsp}satellites
 
-Contenu à venir.
+|*Serveur OPC UA*
+|développement spécifique
+|fourni quasiment prêt à l'emploi
+
+|*Code embarqué*
+|à écrire
+|quelques lignes{nbsp}: mesures EtherCAT vers tags OPC UA
+|===
+
+L'effort de développement se reporte sur l'interface et la maintenabilité.
+
+=== Principe de la solution Beckhoff
+
+* Un contrôleur Beckhoff fait la passerelle entre les voies d'entrées/sorties et le monde OPC UA.
+* Une partie des voies est déportée dans des satellites, reliés en EtherCAT.
+* Le contrôleur relève les mesures par ADS et les expose sur son serveur OPC UA, sans traitement complexe.
+* Le concentrateur OPC UA central consomme ces mesures et les met à disposition.
+* Côté logiciel{nbsp}: de la configuration, et une passerelle de quelques lignes.
+
+== Architecture proposée
+
+Un contrôleur central, quatre satellites EtherCAT en deux branches.
+
+=== Topologie
+
+image::architecture.drawio.svg[Architecture DAQ{nbsp}: contrôleur central et deux branches de satellites,height=440,align=center]
+
+=== Contrôleur
+
+[cols="1,4"]
+|===
+|CX8290
+|contrôleur Arm Cortex-A53, Linux temps réel
+
+|EL3318
+|8{nbsp}thermocouples
+
+|EL3078
+|8{nbsp}entrées analogiques multifonction, utilisées en 4-20{nbsp}mA
+
+|ED1008
+|8{nbsp}entrées numériques 24{nbsp}V{nbsp}: arrêt d'urgence…
+
+|ED2008
+|8{nbsp}sorties numériques 24{nbsp}V{nbsp}: buzzer, verrine
+
+|EK1122
+|jonction 2{nbsp}ports EtherCAT, une par branche de satellites
+|===
+
+=== Satellite
+
+[cols="1,4"]
+|===
+|EC1100
+|coupleur EtherCAT, entrée et sortie du bus
+
+|EL3318
+|8{nbsp}thermocouples
+
+|EL3078
+|8{nbsp}voies 4-20{nbsp}mA{nbsp}: pression, débit
+
+|ELM3702
+|2{nbsp}voies 24{nbsp}bits{nbsp}: capteur de flux thermique Hukx
+
+|ED2008
+|buzzer, verrine{nbsp}: localiser un défaut
+
+|_à définir_
+|pilotage du réchauffeur du capteur Hukx
+|===
+
+=== Capteurs de flux thermique
+
+* Un patch Hukx par satellite{nbsp}: une thermopile qui convertit un flux de chaleur en tension.
+* Signal faible{nbsp}: environ 13{nbsp}mV pour 1{nbsp}kW/m², 100{nbsp}mV à pleine échelle.
+* Un thermocouple intégré au patch permet de compenser l'effet de la température.
+* Mesure confiée à l'ELM3702 (24{nbsp}bits), fait pour les signaux en millivolts.
+* Principe détaillé en annexe.
+
+=== Le réchauffeur du capteur
+
+Usage préconisé{nbsp}: injecter un échelon de chauffe et vérifier la réponse du capteur.
+
+* Chauffe sous environ 12{nbsp}V, un patch par satellite.
+* Piste à valider avec Beckhoff{nbsp}: alimentation 12{nbsp}V dédiée, étage de puissance (relais statique, MOSFET), commandé par une sortie numérique (PWM) ou analogique.
+* À obtenir sur le patch{nbsp}: courant et puissance de chauffe, régulation, isolement, sécurité.
+* Non compris dans le budget actuel.
+
+*Quel usage le client final veut-il faire du réchauffeur{nnbsp}?*
+
+=== Parenthèse{nbsp}: le capteur NG
+
+Besoin{nbsp}: une voie de type pont de Wheatstone par satellite, capteur à 3{nbsp}fils.
+
+[cols="2,1,7",options="header"]
+|===
+|Module
+|Voies
+|Remarque
+
+|ELM3702
+|2
+|tous types de pont, plus mV et TC{nbsp}: le plus cohérent
+
+|ELM3704
+|4
+|même famille, pas de quart de pont 1{nbsp}000{nbsp}Ω
+
+|ELM3504
+|4
+|seul à couvrir le quart de pont 1{nbsp}000{nbsp}Ω
+
+|EL3351
+|1
+|pont complet seulement{nbsp}: à éviter
+|===
+
+Pour choisir{nbsp}: la fiche technique du capteur.
+
+=== Modèle de licence TwinCAT
+
+* Outils de développement gratuits.
+* CX8290 livré sans licence{nbsp}: licences TwinCAT{nbsp}3 à commander à part.
+* Leur prix dépend du niveau de plateforme du contrôleur.
+* Licences nécessaires{nbsp}:
+** TC1000 (ADS){nbsp}: communication ADS{nbsp};
+** TC1200 (PLC){nbsp}: niveau de plateforme exact à lire sur l'offre{nbsp};
+** TF6100 (OPC UA){nbsp}: serveur, client, configurateur et passerelle.
+
+=== Budget estimatif
+
+[cols="4,1,2",options="header"]
+|===
+|Poste
+|Quantité
+|Ordre de grandeur
+
+|Contrôleur central (modules et licences)
+|1
+|≈{nbsp}1{nbsp}400{nbsp}€
+
+|Satellite (coupleur et modules d'entrée)
+|4
+|≈{nbsp}750{nbsp}€ pièce
+
+|*Configuration totale*
+|
+|*≈{nbsp}4{nbsp}400{nbsp}€*
+|===
+
+* Matériel Beckhoff seul, licences comprises{nbsp}; coffrets et réchauffeur non compris.
+* Délais{nbsp}: 2 à 4{nbsp}semaines pour les modules, 8 à 10{nbsp}semaines pour les autres composants.
+
+== Mise en coffret
+
+Matériel sur rail DIN, à intégrer dans des coffrets.
+
+=== Des coffrets à réaliser
+
+* Accès aux branchements des capteurs, depuis la façade.
+* Satellites transportables d'une pièce à l'autre.
+* Réalisation envisagée chez Testelec{nbsp}: coût non estimé à ce stade.
+* Besoins électriques{nbsp}: environ 30{nbsp}W par satellite, 20{nbsp}W pour le contrôleur (matériel Beckhoff seul).
+* Pas encore comptée{nbsp}: l'alimentation des conditionneurs Keyence, a priori par les satellites.
+
+=== Alimentation{nbsp}: les pistes
+
+[cols="2,2,3",options="header"]
+|===
+|Piste
+|Atouts
+|Limites
+
+|*Secteur dans chaque coffret*
+|simple à mettre en œuvre
+|un câble secteur près de chaque coffret, un bloc 24{nbsp}V par coffret
+
+|*Le long du câble EtherCAT* (230{nbsp}V ou 24{nbsp}V continu)
+|ni transformateur ni 230{nbsp}V dans les satellites
+|rayonnement du 50{nbsp}Hz, chaînage du courant, fusible par satellite, boucles de masse
+
+|*Batterie*
+|secours, ou alimentation principale
+|autonomie à fixer (12 à 24{nbsp}h{nnbsp}?), recharge entre deux essais
+|===
+
+=== Secteur par coffret{nbsp}: privilégié, à discuter
+
+* Piste retenue pour démarrer{nbsp}: la plus simple, à améliorer à l'usage.
+* Chaque coffret étant alimenté seul, la question de l'étoile se repose{nbsp}:
+** en chaîne, la perte d'un satellite coupe ceux qui le suivent{nbsp};
+** en étoile, chaque satellite a sa propre ligne depuis le contrôleur{nbsp};
+** le contrôleur offre alors autant de ports EtherCAT que de satellites.
+* À mettre au regard des pièces plus grandes à venir, avec davantage de satellites.
+
+=== PoE{nbsp}: piste écartée
+
+* EtherCAT ne traverse pas un switch PoE standard{nbsp}: il faut un injecteur par satellite dans le coffret du contrôleur, et un splitter dans chaque satellite.
+* La topologie en étoile devient obligatoire.
+* Seul le niveau de puissance le plus élevé (802.3bt) laisse une marge confortable sur le budget de puissance.
+* Conclusion{nbsp}: plus simple de tirer un câble d'alimentation à côté d'un RJ45 standard.
+
+=== Connectique en façade d'un satellite
+
+image::facade-satellite.drawio.svg[Façade d'un satellite{nbsp}: thermocouples, pression, débit, capteur de flux, réseau et secteur,width=1000,align=center]
+
+=== Connectique{nbsp}: points d'attention
+
+* Thermocouples{nbsp}: type de prise à choisir (mini-TC, standard…).
+* Rallonges et prises du même alliage que le thermocouple, sinon erreur de mesure{nbsp}: acceptable pour de la surveillance de procédé, à garder en vue.
+* Pression et débit (4-20{nbsp}mA){nbsp}: connecteurs M12, signal peu sensible.
+* Capteur de flux{nbsp}: quelques millivolts, à traiter avec soin.
+* Réseau{nbsp}: deux RJ45 EtherCAT par satellite{nbsp}; le dernier de la branche n'en utilise qu'un.
+
+== Questions à discuter
+
+Points à trancher avec l'IRT Jules Verne.
+
+=== Points à trancher
+
+* Alimentation des satellites{nbsp}: secteur dans chaque coffret{nnbsp}?
+* Topologie{nbsp}: chaîne ou étoile, selon la taille des pièces à venir{nnbsp}?
+* Pression et débit{nbsp}: conditionneurs Keyence alimentés par les satellites{nnbsp}?
+* Réchauffeur Hukx{nbsp}: quel usage au-delà de l'échelon de vérification{nnbsp}?
+* Capteur NG{nbsp}: fiche technique (type de pont, résistance, alimentation, sensibilité){nnbsp}?
+* Façade{nbsp}: type de prises thermocouples, connecteur du capteur Hukx{nnbsp}?
+
+=== ATEX{nbsp}: à confirmer
+
+* Beckhoff a signalé l'enjeu ATEX lié aux solvants de la résine.
+* Le client n'a jamais abordé le sujet, mais des vapeurs d'acétone ont été senties lors d'une visite.
+* Du matériel certifié ATEX existe au catalogue Beckhoff.
+* Un matériel certifié ne rend pas pour autant l'installation conforme.
+* Appréciation actuelle{nbsp}: précaution probablement non indispensable.
+
+*ATEX est-il un enjeu pour ce système{nnbsp}?*
+
+== Annexe{nbsp}: capteur de flux thermique
+
+Principe de fonctionnement du capteur Hukx.
+
+=== Principe{nbsp}: une thermopile
+
+Le flux traverse un patch de 50{nbsp}mm{nbsp}: un faible écart de température apparaît entre ses deux faces.
+
+image::thermopile.drawio.svg[Thermopile{nbsp}: principe de mesure du flux thermique,height=380,align=center]
+
+=== Exploitation de la mesure
+
+* Chaque capteur est étalonné en usine à 20{nbsp}°C{nbsp}: il en ressort sa sensibilité S.
++
+[.text-center]
+*Φ = U / S*
+* La température du capteur influe légèrement{nbsp}: 0,2{nbsp}%/°C.
+* Le thermocouple intégré permet de compenser{nbsp}:
++
+[.text-center]
+*Φ = U / (S · (1 + 0,002 · (T − 20)))*
+
+=== Autotest avec le réchauffeur
+
+Une résistance chauffante en face arrière permet de vérifier que le capteur réagit comme attendu.
+
+* Validation absolue sur banc{nbsp}: puissance de chauffe connue, flux attendu comparé à la mesure.
+* Contrôle de stabilité en place{nbsp}: réponse à un échelon comparée à une référence enregistrée à l'installation{nbsp}:
+** amplitude différente{nbsp}: dérive de sensibilité{nbsp};
+** forme différente{nbsp}: environnement changé (contact, bulles d'air, convection).
+
+Montage installé une fois par pièce{nbsp}: le contrôle de stabilité a-t-il un sens{nnbsp}?
 
 == !
 
