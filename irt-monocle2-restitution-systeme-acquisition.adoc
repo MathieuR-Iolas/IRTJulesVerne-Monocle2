@@ -46,7 +46,7 @@ Deux options étudiées{nbsp}: matériel NI et matériel Beckhoff.
 |Quelques lignes{nbsp}: mesures EtherCAT vers tags OPC UA
 |===
 
-L'effort de développement peut ête reporté sur l'interface et la maintenabilité.
+L'effort de développement peut être reporté sur l'interface et la maintenabilité.
 
 === Principe de la solution Beckhoff
 
