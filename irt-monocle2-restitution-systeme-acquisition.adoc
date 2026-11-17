@@ -1,5 +1,5 @@
 = Monocle 2{nbsp}: pré-étude du système d'acquisition
-:author: Prénom Nom
+:author: Mathieu Reyrolle
 :revdate: 2026-11-17
 :nnbsp: &#8239;
 :imagesdir: images
@@ -21,11 +21,11 @@
 // Les "===" qui suivent sont les slides de la section, numérotées A.1, A.2…
 // Schémas : images/*.drawio.svg, à éditer avec draw.io (le diagramme est embarqué dans le SVG).
 
-== Pourquoi Beckhoff plutôt que NI
+== Choix de la plateforme
 
 Deux options étudiées{nbsp}: matériel NI et matériel Beckhoff.
 
-=== Deux critères décisifs
+=== Critères décisifs
 
 [cols="2,3,3",options="header"]
 |===
@@ -38,22 +38,22 @@ Deux options étudiées{nbsp}: matériel NI et matériel Beckhoff.
 |≈{nbsp}4,4{nbsp}k€ avec les 4{nbsp}satellites
 
 |*Serveur OPC UA*
-|développement spécifique
-|fourni quasiment prêt à l'emploi
+|Développement spécifique (sur la base d'un toolkit)
+|Fourni quasiment prêt à l'emploi
 
 |*Code embarqué*
-|à écrire
-|quelques lignes{nbsp}: mesures EtherCAT vers tags OPC UA
+|&Agrave; écrire
+|Quelques lignes{nbsp}: mesures EtherCAT vers tags OPC UA
 |===
 
-L'effort de développement se reporte sur l'interface et la maintenabilité.
+L'effort de développement peut ête reporté sur l'interface et la maintenabilité.
 
 === Principe de la solution Beckhoff
 
 * Un contrôleur Beckhoff fait la passerelle entre les voies d'entrées/sorties et le monde OPC UA.
 * Une partie des voies est déportée dans des satellites, reliés en EtherCAT.
 * Le contrôleur relève les mesures par ADS et les expose sur son serveur OPC UA, sans traitement complexe.
-* Le concentrateur OPC UA central consomme ces mesures et les met à disposition.
+* Le concentrateur OPC UA central de MONOCLE consomme ces mesures.
 * Côté logiciel{nbsp}: de la configuration, et une passerelle de quelques lignes.
 
 == Architecture proposée
@@ -64,51 +64,69 @@ Un contrôleur central, quatre satellites EtherCAT en deux branches.
 
 image::architecture.drawio.svg[Architecture DAQ{nbsp}: contrôleur central et deux branches de satellites,height=440,align=center]
 
+[.columns]
 === Contrôleur
 
-[cols="1,4"]
+[.column.is-half]
+--
+image::architecture-config-controleur.drawio.svg[Modules du contrôleur,height=430]
+--
+
+[.column]
+--
+[cols="1,3"]
 |===
 |CX8290
-|contrôleur Arm Cortex-A53, Linux temps réel
+|Cortex-A53, Linux RT
 
 |EL3318
-|8{nbsp}thermocouples
+|8{nbsp}thermocouples type K
 
 |EL3078
-|8{nbsp}entrées analogiques multifonction, utilisées en 4-20{nbsp}mA
+|8{nbsp}entrées 4-20{nbsp}mA
 
 |ED1008
-|8{nbsp}entrées numériques 24{nbsp}V{nbsp}: arrêt d'urgence…
+|arrêt d'urgence…
 
 |ED2008
-|8{nbsp}sorties numériques 24{nbsp}V{nbsp}: buzzer, verrine
+|buzzer, verrine
 
 |EK1122
-|jonction 2{nbsp}ports EtherCAT, une par branche de satellites
+|un port par branche
 |===
+--
 
+[.columns]
 === Satellite
 
-[cols="1,4"]
+[.column.is-half]
+--
+image::architecture-config-satellite.drawio.svg[Modules d'un satellite,height=430]
+--
+
+[.column]
+--
+[cols="1,3"]
 |===
 |EC1100
-|coupleur EtherCAT, entrée et sortie du bus
+|coupleur EtherCAT
 
 |EL3318
-|8{nbsp}thermocouples
+|8{nbsp}thermocouples type K
 
 |EL3078
-|8{nbsp}voies 4-20{nbsp}mA{nbsp}: pression, débit
+|4 pressions, 4 débits
 
 |ELM3702
-|2{nbsp}voies 24{nbsp}bits{nbsp}: flux et thermocouple du capteur Hukx
+|Hukx{nbsp}: flux et TC type T
 
 |ED2008
-|buzzer, verrine{nbsp}: localiser un défaut
+|buzzer, verrine
 
 |_à définir_
-|pilotage du réchauffeur du capteur Hukx
+|réchauffeur du Hukx
 |===
+--
 
 === Capteurs de flux thermique
 
@@ -252,16 +270,15 @@ image::facade-satellite.drawio.svg[Façade d'un satellite{nbsp}: thermocouples, 
 === Connectique{nbsp}: les thermocouples
 
 * Toute jonction entre deux métaux différents crée une petite tension, lue comme de la température.
-* Le module compense la soudure froide à ses propres bornes{nbsp}: jusque-là, le circuit doit rester dans les alliages du thermocouple.
-* Prises et rallonges du même type que le thermocouple (contacts en alliage, câble d'extension), polarité respectée.
-* Une prise à contacts cuivre déplace la soudure froide{nbsp}: l'erreur suit l'écart de température entre la prise et le module.
-* À défaut{nbsp}: bornier isotherme et compensation externe de soudure froide, que l'EL3318 accepte.
+* Préconisation{nbsp}: prises et rallonges dans l'alliage du thermocouple, jusqu'au module.
+* Type K pour les 8{nbsp}voies de façade, type T pour le thermocouple du capteur Hukx.
+* Polarité à respecter à chaque raccord.
 
 === Connectique{nbsp}: autres signaux
 
 * Pression et débit (4-20{nbsp}mA){nbsp}: connecteurs M12.
 * Capteur de flux{nbsp}: quelques millivolts, à traiter avec soin.
-* Son thermocouple intégré appelle les mêmes précautions que les autres.
+* Son thermocouple intégré (type T){nbsp}: mêmes précautions, rallonge en alliage T.
 * Réseau{nbsp}: deux RJ45 EtherCAT par satellite{nnbsp}; le dernier de la branche n'en utilise qu'un.
 
 == Questions à discuter
