@@ -212,18 +212,29 @@ Matériel sur rail DIN, à intégrer dans des coffrets.
 |Atouts
 |Limites
 
-|*Secteur dans chaque coffret*
+|*Secteur par coffret*
 |simple à mettre en œuvre
-|un câble secteur près de chaque coffret, un bloc 24{nbsp}V par coffret
+|un câble secteur et un bloc 24{nbsp}V par coffret
 
-|*Le long du câble EtherCAT* (230{nbsp}V ou 24{nbsp}V continu)
-|ni transformateur ni 230{nbsp}V dans les satellites
-|rayonnement du 50{nbsp}Hz, chaînage du courant, fusible par satellite, boucles de masse
+|*230{nbsp}V le long de l'EtherCAT*
+|une seule arrivée secteur
+|50{nbsp}Hz près du réseau, courant chaîné entre coffrets
+
+|*24{nbsp}V continu le long de l'EtherCAT*
+|ni bloc ni 230{nbsp}V dans les satellites
+|gros bloc central, fusible par satellite, boucles de masse
 
 |*Batterie*
-|secours, ou alimentation principale
+|secours ou source principale
 |autonomie à fixer (12 à 24{nbsp}h{nnbsp}?), recharge entre deux essais
 |===
+
+=== PoE{nbsp}: piste écartée
+
+* EtherCAT ne traverse pas un switch PoE standard{nbsp}: il faut un injecteur par satellite dans le coffret du contrôleur, et un splitter dans chaque satellite.
+* La topologie en étoile devient obligatoire.
+* Seul le niveau de puissance le plus élevé (802.3bt) laisse une marge confortable sur le budget de puissance.
+* Conclusion{nbsp}: plus simple de tirer un câble d'alimentation à côté d'un RJ45 standard.
 
 === Secteur par coffret{nbsp}: privilégié, à discuter
 
@@ -234,37 +245,28 @@ Matériel sur rail DIN, à intégrer dans des coffrets.
 ** le contrôleur offre alors autant de ports EtherCAT que de satellites.
 * À mettre au regard des pièces plus grandes à venir, avec davantage de satellites.
 
-=== PoE{nbsp}: piste écartée
-
-* EtherCAT ne traverse pas un switch PoE standard{nbsp}: il faut un injecteur par satellite dans le coffret du contrôleur, et un splitter dans chaque satellite.
-* La topologie en étoile devient obligatoire.
-* Seul le niveau de puissance le plus élevé (802.3bt) laisse une marge confortable sur le budget de puissance.
-* Conclusion{nbsp}: plus simple de tirer un câble d'alimentation à côté d'un RJ45 standard.
-
 === Connectique en façade d'un satellite
 
 image::facade-satellite.drawio.svg[Façade d'un satellite{nbsp}: thermocouples, pression, débit, capteur de flux, réseau et secteur,width=1000,align=center]
 
-=== Connectique{nbsp}: points d'attention
+=== Connectique{nbsp}: les thermocouples
 
-* Thermocouples{nbsp}: type de prise à choisir (mini-TC, standard…).
-* Rallonges et prises du même alliage que le thermocouple, sinon erreur de mesure{nbsp}: acceptable pour de la surveillance de procédé, à garder en vue.
-* Pression et débit (4-20{nbsp}mA){nbsp}: connecteurs M12, signal peu sensible.
+* Toute jonction entre deux métaux différents crée une petite tension, lue comme de la température.
+* Le module compense la soudure froide à ses propres bornes{nbsp}: jusque-là, le circuit doit rester dans les alliages du thermocouple.
+* Prises et rallonges du même type que le thermocouple (contacts en alliage, câble d'extension), polarité respectée.
+* Une prise à contacts cuivre déplace la soudure froide{nbsp}: l'erreur suit l'écart de température entre la prise et le module.
+* À défaut{nbsp}: bornier isotherme et compensation externe de soudure froide, que l'EL3318 accepte.
+
+=== Connectique{nbsp}: autres signaux
+
+* Pression et débit (4-20{nbsp}mA){nbsp}: connecteurs M12.
 * Capteur de flux{nbsp}: quelques millivolts, à traiter avec soin.
+* Son thermocouple intégré appelle les mêmes précautions que les autres.
 * Réseau{nbsp}: deux RJ45 EtherCAT par satellite{nnbsp}; le dernier de la branche n'en utilise qu'un.
 
 == Questions à discuter
 
 Points à trancher avec l'IRT Jules Verne.
-
-=== Points à trancher
-
-* Alimentation des satellites{nbsp}: secteur dans chaque coffret{nnbsp}?
-* Topologie{nbsp}: chaîne ou étoile, selon la taille des pièces à venir{nnbsp}?
-* Pression et débit{nbsp}: conditionneurs Keyence alimentés par les satellites{nnbsp}?
-* Réchauffeur Hukx{nbsp}: quel usage au-delà de l'échelon de vérification{nnbsp}?
-* Capteur NG{nbsp}: fiche technique (type de pont, résistance, alimentation, sensibilité){nnbsp}?
-* Façade{nbsp}: type de prises thermocouples, connecteur du capteur Hukx{nnbsp}?
 
 === ATEX{nbsp}: à confirmer
 
@@ -275,6 +277,15 @@ Points à trancher avec l'IRT Jules Verne.
 * Appréciation actuelle{nbsp}: précaution probablement non indispensable.
 
 *ATEX est-il un enjeu pour ce système{nnbsp}?*
+
+=== Points à trancher
+
+* Alimentation des satellites{nbsp}: secteur dans chaque coffret{nnbsp}?
+* Topologie{nbsp}: chaîne ou étoile, selon la taille des pièces à venir{nnbsp}?
+* Pression et débit{nbsp}: conditionneurs Keyence alimentés par les satellites{nnbsp}?
+* Réchauffeur Hukx{nbsp}: quel usage au-delà de l'échelon de vérification{nnbsp}?
+* Capteur NG{nbsp}: fiche technique (type de pont, résistance, alimentation, sensibilité){nnbsp}?
+* Façade{nbsp}: type de prises thermocouples, connecteur du capteur Hukx{nnbsp}?
 
 == Annexe{nbsp}: capteur de flux thermique
 
@@ -308,7 +319,3 @@ Une résistance chauffante en face arrière permet de vérifier que le capteur r
 ** forme différente{nbsp}: environnement changé (contact, bulles d'air, convection).
 
 Montage installé une fois par pièce{nbsp}: le contrôle de stabilité a-t-il un sens{nnbsp}?
-
-== !
-
-Merci{nnbsp}!
