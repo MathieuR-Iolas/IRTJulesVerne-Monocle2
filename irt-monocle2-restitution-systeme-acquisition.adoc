@@ -263,23 +263,36 @@ Matériel sur rail DIN, à intégrer dans des coffrets.
 ** le contrôleur offre alors autant de ports EtherCAT que de satellites.
 * À mettre au regard des pièces plus grandes à venir, avec davantage de satellites.
 
+=== Connectique en façade du contrôleur
+
+image::facade-controleur.drawio.svg[Façade du contrôleur{nbsp}: thermocouples, pression, débit, réseau et secteur,width=1000,align=center]
+
+[.notes]
+--
+* Thermocouples et M12{nbsp}: mêmes prises et mêmes précautions que sur les satellites.
+* Réseau
+** Un RJ45 vers le concentrateur OPC UA.
+** Deux RJ45 EtherCAT, un par branche de satellites{nnbsp}; quatre si la topologie passe en étoile.
+--
+
 === Connectique en façade d'un satellite
 
 image::facade-satellite.drawio.svg[Façade d'un satellite{nbsp}: thermocouples, pression, débit, capteur de flux, réseau et secteur,width=1000,align=center]
 
-=== Connectique{nbsp}: les thermocouples
-
-* Toute jonction entre deux métaux différents crée une petite tension, lue comme de la température.
-* Préconisation{nbsp}: prises et rallonges dans l'alliage du thermocouple, jusqu'au module.
-* Type K pour les 8{nbsp}voies de façade, type T pour le thermocouple du capteur Hukx.
-* Polarité à respecter à chaque raccord.
-
-=== Connectique{nbsp}: autres signaux
-
-* Pression et débit (4-20{nbsp}mA){nbsp}: connecteurs M12.
-* Capteur de flux{nbsp}: quelques millivolts, à traiter avec soin.
-* Son thermocouple intégré (type T){nbsp}: mêmes précautions, rallonge en alliage T.
-* Réseau{nbsp}: deux RJ45 EtherCAT par satellite{nnbsp}; le dernier de la branche n'en utilise qu'un.
+[.notes]
+--
+* Thermocouples
+** Toute jonction entre deux métaux différents crée une petite tension, lue comme de la température.
+** Préconisation{nbsp}: prises et rallonges dans l'alliage du thermocouple, jusqu'au module.
+** Type K pour les 8{nbsp}voies de façade, polarité à respecter à chaque raccord.
+* Pression et débit
+** Connecteurs M12 (4-20{nbsp}mA)
+* Capteur de flux
+** Quelques millivolts, à traiter avec soin
+** Son thermocouple intégré et capteur de flux{nbsp}: mêmes précautions, rallonge en alliage T.
+* Réseau
+** Deux RJ45 EtherCAT par satellite{nnbsp}; le dernier de la branche n'en utilise qu'un.
+--
 
 == Questions à discuter
 
