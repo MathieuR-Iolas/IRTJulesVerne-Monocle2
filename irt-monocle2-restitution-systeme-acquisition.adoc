@@ -1,7 +1,7 @@
-= Monocle 2 : pré-étude du système d'acquisition
+= Monocle 2{nbsp}: pré-étude du système d'acquisition
 :author: Prénom Nom
 :revdate: 2026-11-17
-:nnbsp:  
+:nnbsp: &#8239;
 :imagesdir: images
 :icons: font
 :source-highlighter: highlight.js
@@ -145,11 +145,11 @@ Besoin{nbsp}: une voie de type pont de Wheatstone par satellite, capteur à 3{nb
 
 |ELM3704
 |4
-|même famille, pas de quart de pont 1{nbsp}000{nbsp}Ω
+|même famille, pas de quart de pont 1{nnbsp}000{nbsp}Ω
 
 |ELM3504
 |4
-|seul à couvrir le quart de pont 1{nbsp}000{nbsp}Ω
+|seul à couvrir le quart de pont 1{nnbsp}000{nbsp}Ω
 
 |EL3351
 |1
@@ -164,8 +164,8 @@ Laissé de côté{nbsp}: module à ajouter quand on connaîtra le capteur.
 * CX8290 livré sans licence{nbsp}: licences TwinCAT{nbsp}3 à commander à part.
 * Leur prix dépend du niveau de plateforme du contrôleur.
 * Licences nécessaires{nbsp}:
-** TC1000 (ADS){nbsp}: communication ADS{nbsp};
-** TC1200 (PLC){nbsp}: niveau de plateforme exact à lire sur l'offre{nbsp};
+** TC1000 (ADS){nbsp}: communication ADS{nnbsp};
+** TC1200 (PLC){nbsp}: niveau de plateforme exact à lire sur l'offre{nnbsp};
 ** TF6100 (OPC UA){nbsp}: serveur, client, configurateur et passerelle.
 
 === Budget estimatif
@@ -178,7 +178,7 @@ Laissé de côté{nbsp}: module à ajouter quand on connaîtra le capteur.
 
 |Contrôleur central (modules et licences)
 |1
-|≈{nbsp}1{nbsp}400{nbsp}€
+|≈{nbsp}1{nnbsp}400{nbsp}€
 
 |Satellite (coupleur et modules d'entrée)
 |4
@@ -186,10 +186,10 @@ Laissé de côté{nbsp}: module à ajouter quand on connaîtra le capteur.
 
 |*Configuration totale*
 |
-|*≈{nbsp}4{nbsp}400{nbsp}€*
+|*≈{nbsp}4{nnbsp}400{nbsp}€*
 |===
 
-* Matériel Beckhoff seul, licences comprises{nbsp}; coffrets, réchauffeur et module du capteur NG non compris.
+* Matériel Beckhoff seul, licences comprises{nnbsp}; coffrets, réchauffeur et module du capteur NG non compris.
 * Délais{nbsp}: 2 à 4{nbsp}semaines pour les modules, 8 à 10{nbsp}semaines pour les autres composants.
 
 == Mise en coffret
@@ -229,8 +229,8 @@ Matériel sur rail DIN, à intégrer dans des coffrets.
 
 * Piste retenue pour démarrer{nbsp}: la plus simple, à améliorer à l'usage.
 * Chaque coffret étant alimenté seul, la question de l'étoile se repose{nbsp}:
-** en chaîne, la perte d'un satellite coupe ceux qui le suivent{nbsp};
-** en étoile, chaque satellite a sa propre ligne depuis le contrôleur{nbsp};
+** en chaîne, la perte d'un satellite coupe ceux qui le suivent{nnbsp};
+** en étoile, chaque satellite a sa propre ligne depuis le contrôleur{nnbsp};
 ** le contrôleur offre alors autant de ports EtherCAT que de satellites.
 * À mettre au regard des pièces plus grandes à venir, avec davantage de satellites.
 
@@ -251,7 +251,7 @@ image::facade-satellite.drawio.svg[Façade d'un satellite{nbsp}: thermocouples, 
 * Rallonges et prises du même alliage que le thermocouple, sinon erreur de mesure{nbsp}: acceptable pour de la surveillance de procédé, à garder en vue.
 * Pression et débit (4-20{nbsp}mA){nbsp}: connecteurs M12, signal peu sensible.
 * Capteur de flux{nbsp}: quelques millivolts, à traiter avec soin.
-* Réseau{nbsp}: deux RJ45 EtherCAT par satellite{nbsp}; le dernier de la branche n'en utilise qu'un.
+* Réseau{nbsp}: deux RJ45 EtherCAT par satellite{nnbsp}; le dernier de la branche n'en utilise qu'un.
 
 == Questions à discuter
 
@@ -304,11 +304,11 @@ Une résistance chauffante en face arrière permet de vérifier que le capteur r
 
 * Validation absolue sur banc{nbsp}: puissance de chauffe connue, flux attendu comparé à la mesure.
 * Contrôle de stabilité en place{nbsp}: réponse à un échelon comparée à une référence enregistrée à l'installation{nbsp}:
-** amplitude différente{nbsp}: dérive de sensibilité{nbsp};
+** amplitude différente{nbsp}: dérive de sensibilité{nnbsp};
 ** forme différente{nbsp}: environnement changé (contact, bulles d'air, convection).
 
 Montage installé une fois par pièce{nbsp}: le contrôle de stabilité a-t-il un sens{nnbsp}?
 
 == !
 
-Merci{nbsp}!
+Merci{nnbsp}!
