@@ -101,7 +101,7 @@ image::architecture.drawio.svg[Architecture DAQ{nbsp}: contrôleur central et de
 |8{nbsp}voies 4-20{nbsp}mA{nbsp}: pression, débit
 
 |ELM3702
-|2{nbsp}voies 24{nbsp}bits{nbsp}: capteur de flux thermique Hukx
+|2{nbsp}voies 24{nbsp}bits{nbsp}: flux et thermocouple du capteur Hukx
 
 |ED2008
 |buzzer, verrine{nbsp}: localiser un défaut
@@ -115,7 +115,7 @@ image::architecture.drawio.svg[Architecture DAQ{nbsp}: contrôleur central et de
 * Un patch Hukx par satellite{nbsp}: une thermopile qui convertit un flux de chaleur en tension.
 * Signal faible{nbsp}: environ 13{nbsp}mV pour 1{nbsp}kW/m², 100{nbsp}mV à pleine échelle.
 * Un thermocouple intégré au patch permet de compenser l'effet de la température.
-* Mesure confiée à l'ELM3702 (24{nbsp}bits), fait pour les signaux en millivolts.
+* Les deux mesures vont sur l'ELM3702 (2{nbsp}voies, 24{nbsp}bits){nbsp}: le flux en millivolts et le thermocouple intégré.
 * Principe détaillé en annexe.
 
 === Le réchauffeur du capteur
@@ -141,7 +141,7 @@ Besoin{nbsp}: une voie de type pont de Wheatstone par satellite, capteur à 3{nb
 
 |ELM3702
 |2
-|tous types de pont, plus mV et TC{nbsp}: le plus cohérent
+|tous ponts, mV et TC{nbsp}: un 2^e^ ELM3702, comme le Hukx
 
 |ELM3704
 |4
@@ -156,7 +156,7 @@ Besoin{nbsp}: une voie de type pont de Wheatstone par satellite, capteur à 3{nb
 |pont complet seulement{nbsp}: à éviter
 |===
 
-Pour choisir{nbsp}: la fiche technique du capteur.
+Laissé de côté{nbsp}: module à ajouter quand on connaîtra le capteur.
 
 === Modèle de licence TwinCAT
 
@@ -189,7 +189,7 @@ Pour choisir{nbsp}: la fiche technique du capteur.
 |*≈{nbsp}4{nbsp}400{nbsp}€*
 |===
 
-* Matériel Beckhoff seul, licences comprises{nbsp}; coffrets et réchauffeur non compris.
+* Matériel Beckhoff seul, licences comprises{nbsp}; coffrets, réchauffeur et module du capteur NG non compris.
 * Délais{nbsp}: 2 à 4{nbsp}semaines pour les modules, 8 à 10{nbsp}semaines pour les autres composants.
 
 == Mise en coffret
