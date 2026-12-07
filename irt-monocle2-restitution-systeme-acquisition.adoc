@@ -37,7 +37,7 @@ Deux options étudiées{nbsp}: matériel NI et matériel Beckhoff.
 |Beckhoff
 
 |*Coût*
-|≈{nbsp}5{nbsp}k€ pour le seul contrôleur (cRIO et modules)
+|≈{nbsp}5{nbsp}k€ pour le seul satellite (contrôleur et modules)
 |≈{nbsp}11{nbsp}k€ avec les 5{nbsp}satellites
 
 |*Serveur OPC UA*
@@ -57,7 +57,7 @@ L'effort de développement peut être reporté sur l'interface et la maintenabil
 * Les voies sont réparties dans des satellites identiques, reliés en EtherCAT.
 * Le contrôleur relève les mesures par ADS et les expose sur son serveur OPC UA, sans traitement complexe.
 * Le concentrateur OPC UA central de MONOCLE consomme ces mesures.
-* Côté logiciel{nbsp}: de la configuration, et une passerelle de quelques lignes.
+* Côté logiciel{nbsp}: de la configuration, et une passerelle relativement simple, sur des outils livrés «{nnbsp}out-of-the box{nnbsp}».
 
 [.notes]
 --
@@ -118,7 +118,7 @@ image::architecture-config-satellite.drawio.svg[Modules d'un satellite,height=43
 |8{nbsp}entrées 4-20{nbsp}mA
 
 |ELM3704
-|Hukx{nbsp}: flux et TC type T
+|Hukx (flux, TC type T) et capteurs NG
 
 |ED1008
 |Arrêt d'urgence (relecture)
@@ -139,6 +139,14 @@ image::architecture-config-satellite.drawio.svg[Modules d'un satellite,height=43
 
 [%step]
 *Le réchauffeur du capteur n'est pas mis en oeuvre*
+
+=== Capteur NG
+
+* Le module 3704 doit permettre d'effectuer la mesure
+** Deux voies pour le capteur de flux thermique, deux voies utilisables pour les capteurs NG
+** Mesure de résistance en 2, 3, 4 fils
+* Connectique M12 à confirmer
+** A distinguer des autres connecteurs M12
 
 
 === Modèle de licence TwinCAT
@@ -173,7 +181,7 @@ image::architecture-config-satellite.drawio.svg[Modules d'un satellite,height=43
 |===
 
 * Matériel Beckhoff seul, licences comprises{nnbsp}; baie, coffrets, blocs d'alimentation, réchauffeur et module du capteur NG non compris.
-* Délais{nbsp}: 2 à 4{nbsp}semaines pour les modules, 8 à 10{nbsp}semaines pour les autres composants.
+* Délais{nbsp}: 2 à 4{nbsp}semaines pour les modules, 7 semaines pour le contrôleur.
 
 == Mise en coffret
 
@@ -181,13 +189,13 @@ Matériel sur rail DIN, à intégrer dans des coffrets et dans une baie.
 
 === Des coffrets à réaliser
 
-* Un seul modèle de satellite, satellite central compris{nbsp}: qui peut le plus peut le moins.
+* Un seul modèle de satellite, satellite central compris{nbsp}.
 * Accès aux branchements des capteurs, depuis la façade.
 * Satellites transportables{nnbsp}; contrôleur intégré à une armoire ou une baie.
 * Réalisation envisagée chez Testelec{nbsp}: coût non estimé à ce stade.
 * Besoins électriques
 ** Ordre de grandeur 30{nbsp}W par satellite (matériel Beckhoff seul).
-** Pas encore comptée{nbsp}: l'alimentation des capteurs 4-20{nbsp}mA, a priori par les satellites.
+** Pas encore comptée{nbsp}: l'alimentation des capteurs 4-20{nbsp}mA depuis les satellites.
 
 ////
 === Alimentation{nbsp}: les pistes
@@ -235,7 +243,7 @@ Matériel sur rail DIN, à intégrer dans des coffrets et dans une baie.
 
 === Connectique en façade d'un satellite
 
-image::facade-satellite.drawio.svg[Façade d'un satellite{nbsp}: thermocouples, entrées 4-20{nbsp}mA, capteur de flux, réseau EtherCAT en M12 et alimentation,width=1000,align=center]
+image::facade-satellite.drawio.svg[Façade d'un satellite{nbsp}: thermocouples, entrées 4-20{nbsp}mA, capteurs de flux et NG, réseau EtherCAT en M12 et alimentation,width=1000,align=center]
 
 [.notes]
 --
@@ -248,6 +256,8 @@ image::facade-satellite.drawio.svg[Façade d'un satellite{nbsp}: thermocouples, 
 * Capteur de flux
 ** Quelques millivolts, à traiter avec soin
 ** Son thermocouple intégré et capteur de flux{nbsp}: mêmes précautions, rallonge en alliage T.
+* Capteurs NG
+** Deux M12 sur les voies 3 et 4 de l'ELM3704, à distinguer des M12 4-20{nbsp}mA.
 * Réseau
 ** Deux embases M12 code D (EtherCAT, 4 broches) par satellite{nnbsp}; le dernier de la branche n'en utilise qu'une.
 ** Côté baie, l'EK1122 reste en RJ45{nbsp}: câbles M12 code D vers RJ45.
@@ -260,6 +270,8 @@ image::facade-satellite.drawio.svg[Façade d'un satellite{nbsp}: thermocouples, 
 
 Points à trancher avec l'IRT Jules Verne.
 
+////
+
 === ATEX{nbsp}: question soulevée par Beckhoff
 
 * Beckhoff a signalé l'enjeu ATEX lié aux solvants de la résine.
@@ -270,6 +282,8 @@ Points à trancher avec l'IRT Jules Verne.
 
 [%step]
 *ATEX est-il un enjeu pour ce système{nnbsp}?*
+
+////
 
 === Points à trancher
 
