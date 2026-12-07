@@ -229,8 +229,9 @@ Matériel sur rail DIN, à intégrer dans des coffrets.
 * Accès aux branchements des capteurs, depuis la façade.
 * Satellites transportables.
 * Réalisation envisagée chez Testelec{nbsp}: coût non estimé à ce stade.
-* Besoins électriques{nbsp}: ordre de grandeur 30{nbsp}W par satellite, 20{nbsp}W pour le contrôleur (matériel Beckhoff seul).
-* Pas encore comptée{nbsp}: l'alimentation des conditionneurs Keyence, a priori par les satellites.
+* Besoins électriques
+** Ordre de grandeur 30{nbsp}W par satellite, 20{nbsp}W pour le contrôleur (matériel Beckhoff seul).
+** Pas encore comptée{nbsp}: l'alimentation des conditionneurs Keyence, a priori par les satellites.
 
 === Alimentation{nbsp}: les pistes
 
