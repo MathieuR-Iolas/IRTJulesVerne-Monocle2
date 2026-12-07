@@ -37,7 +37,7 @@ Deux options étudiées{nbsp}: matériel NI et matériel Beckhoff.
 |Beckhoff
 
 |*Coût*
-|≈{nbsp}5{nbsp}k€ pour le seul satellite (contrôleur et modules)
+|≈{nbsp}5{nbsp}k€ par satellite (châssis cRIO ou cDAQ et modules)
 |≈{nbsp}11{nbsp}k€ avec les 5{nbsp}satellites
 
 |*Serveur OPC UA*
@@ -131,7 +131,7 @@ image::architecture-config-satellite.drawio.svg[Modules d'un satellite,height=43
 
 === Capteurs de flux thermique
 
-* Un patch Hukx par satellite{nbsp}: une thermopile qui convertit un flux de chaleur en tension.
+* Un ou deux patchs Hukx par satellite{nbsp}: une thermopile qui convertit un flux de chaleur en tension.
 * Signal faible{nbsp}: environ 13{nbsp}mV pour 1{nbsp}kW/m², 100{nbsp}mV à pleine échelle.
 * Un thermocouple intégré au patch permet de compenser l'effet de la température.
 * Les deux mesures vont sur l'ELM3704 (4{nbsp}voies, 24{nbsp}bits){nbsp}: le flux en millivolts et le thermocouple intégré.
@@ -142,9 +142,11 @@ image::architecture-config-satellite.drawio.svg[Modules d'un satellite,height=43
 
 === Capteur NG
 
-* Le module 3704 doit permettre d'effectuer la mesure
+* Mesure de résistance, environ 200{nbsp}Ω, à faire sur l'ELM3704
 ** Deux voies pour le capteur de flux thermique, deux voies utilisables pour les capteurs NG
 ** Mesure de résistance en 2, 3, 4 fils
+* Ces deux voies pourraient aussi accueillir un 2^e^ capteur de flux{nbsp}: il faudra choisir.
+** Capacités de l'ELM3704 à tester{nnbsp}; module à ajouter au besoin, à terme.
 * Connectique M12 à confirmer
 ** A distinguer des autres connecteurs M12
 
@@ -180,8 +182,8 @@ image::architecture-config-satellite.drawio.svg[Modules d'un satellite,height=43
 |*≈{nbsp}10900{nbsp}€*
 |===
 
-* Matériel Beckhoff seul, licences comprises{nnbsp}; baie, coffrets, blocs d'alimentation, réchauffeur et module du capteur NG non compris.
-* Délais{nbsp}: 2 à 4{nbsp}semaines pour les modules, 7 semaines pour le contrôleur.
+* Matériel Beckhoff seul, licences comprises{nnbsp}; baie, coffrets, blocs d'alimentation et réchauffeur non compris.
+* Délais{nbsp}: 2 à 4{nbsp}semaines pour les modules, 7{nbsp}semaines pour le contrôleur.
 
 == Mise en coffret
 
@@ -192,10 +194,11 @@ Matériel sur rail DIN, à intégrer dans des coffrets et dans une baie.
 * Un seul modèle de satellite, satellite central compris{nbsp}.
 * Accès aux branchements des capteurs, depuis la façade.
 * Satellites transportables{nnbsp}; contrôleur intégré à une armoire ou une baie.
+* Câblage interne{nbsp}: embases de façade vers les modules, M12 code D vers les RJ45 de l'EC1101.
 * Réalisation envisagée chez Testelec{nbsp}: coût non estimé à ce stade.
 * Besoins électriques
 ** Ordre de grandeur 30{nbsp}W par satellite (matériel Beckhoff seul).
-** Pas encore comptée{nbsp}: l'alimentation des capteurs 4-20{nbsp}mA depuis les satellites.
+** Pas encore comptée{nbsp}: l'alimentation des capteurs 4-20{nbsp}mA, fournie par les satellites.
 
 ////
 === Alimentation{nbsp}: les pistes
@@ -289,11 +292,9 @@ Points à trancher avec l'IRT Jules Verne.
 
 [%step]
 * Blocs d'alimentation externes{nbsp}: modèle, puissance et connecteur{nnbsp}?
-* Topologie{nbsp}: daisy chain sur deux branches{nnbsp}?
-* Entrées 4-20{nbsp}mA{nbsp}: capteurs alimentés par les satellites{nnbsp}?
-* Façade{nbsp}: type de prises thermocouples, connecteur du capteur Hukx{nnbsp}?
-* Réchauffeur Hukx{nbsp}: quel usage au-delà de l'échelon de vérification{nnbsp}?
-* Capteur NG{nbsp}: fiche technique (type de pont, résistance, alimentation, sensibilité){nnbsp}?
+* Façade{nbsp}: connecteur du capteur Hukx{nnbsp}?
+* ELM3704{nbsp}: deux capteurs de flux, ou un capteur de flux et les capteurs NG{nnbsp}?
+* Capteur NG{nbsp}: fiche technique (câblage 2, 3 ou 4{nbsp}fils, courant de mesure){nnbsp}?
 
 
 [appendix]
