@@ -115,7 +115,7 @@ image::architecture-config-satellite.drawio.svg[Modules d'un satellite,height=43
 |8{nbsp}thermocouples type K
 
 |EL3078
-|4 pressions, 4 débits en 4-20{nbsp}mA
+|8{nbsp}entrées 4-20{nbsp}mA
 
 |ELM3704
 |Hukx{nbsp}: flux et TC type T
@@ -187,7 +187,7 @@ Matériel sur rail DIN, à intégrer dans des coffrets et dans une baie.
 * Réalisation envisagée chez Testelec{nbsp}: coût non estimé à ce stade.
 * Besoins électriques
 ** Ordre de grandeur 30{nbsp}W par satellite (matériel Beckhoff seul).
-** Pas encore comptée{nbsp}: l'alimentation des conditionneurs Keyence, a priori par les satellites.
+** Pas encore comptée{nbsp}: l'alimentation des capteurs 4-20{nbsp}mA, a priori par les satellites.
 
 ////
 === Alimentation{nbsp}: les pistes
@@ -235,7 +235,7 @@ Matériel sur rail DIN, à intégrer dans des coffrets et dans une baie.
 
 === Connectique en façade d'un satellite
 
-image::facade-satellite.drawio.svg[Façade d'un satellite{nbsp}: thermocouples, pression, débit, capteur de flux, réseau EtherCAT en M12 et alimentation,width=1000,align=center]
+image::facade-satellite.drawio.svg[Façade d'un satellite{nbsp}: thermocouples, entrées 4-20{nbsp}mA, capteur de flux, réseau EtherCAT en M12 et alimentation,width=1000,align=center]
 
 [.notes]
 --
@@ -243,8 +243,8 @@ image::facade-satellite.drawio.svg[Façade d'un satellite{nbsp}: thermocouples, 
 ** Toute jonction entre deux métaux différents crée une petite tension, lue comme de la température.
 ** Préconisation{nbsp}: prises et rallonges dans l'alliage du thermocouple, jusqu'au module.
 ** Type K pour les 8{nbsp}voies de façade, polarité à respecter à chaque raccord.
-* Pression et débit
-** Connecteurs M12 (4-20{nbsp}mA)
+* Entrées 4-20{nbsp}mA
+** 8{nbsp}connecteurs M12, sans affectation figée
 * Capteur de flux
 ** Quelques millivolts, à traiter avec soin
 ** Son thermocouple intégré et capteur de flux{nbsp}: mêmes précautions, rallonge en alliage T.
@@ -276,7 +276,7 @@ Points à trancher avec l'IRT Jules Verne.
 [%step]
 * Blocs d'alimentation externes{nbsp}: modèle, puissance et connecteur{nnbsp}?
 * Topologie{nbsp}: daisy chain sur deux branches{nnbsp}?
-* Pression et débit{nbsp}: conditionneurs alimentés par les satellites{nnbsp}?
+* Entrées 4-20{nbsp}mA{nbsp}: capteurs alimentés par les satellites{nnbsp}?
 * Façade{nbsp}: type de prises thermocouples, connecteur du capteur Hukx{nnbsp}?
 * Réchauffeur Hukx{nbsp}: quel usage au-delà de l'échelon de vérification{nnbsp}?
 * Capteur NG{nbsp}: fiche technique (type de pont, résistance, alimentation, sensibilité){nnbsp}?
