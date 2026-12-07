@@ -182,9 +182,7 @@ image::architecture-config-satellite.drawio.svg[Modules d'un satellite,height=43
 |*≈{nbsp}14{nnbsp}100{nbsp}€*
 |===
 
-* Devis Beckhoff du 07/12/2026, arrondi à la centaine supérieure{nbsp}: matériel et licences, port en sus{nnbsp}; baie, coffrets, blocs d'alimentation et réchauffeur non compris.
-* Devis valable jusqu'au 31/12/2026{nbsp}: nouveaux tarifs au 1^er^{nbsp}janvier 2027.
-* Délais{nbsp}: 2 à 3{nbsp}semaines pour les modules (5 à 6 pour l'ELM3704), 7 à 8{nbsp}semaines pour le contrôleur.
+* Délais{nbsp}: 2 à 3{nbsp}semaines pour les modules, 5 à 6 pour l'ELM3704, 7 à 8{nbsp}semaines pour le contrôleur
 
 == Mise en coffret
 
@@ -249,6 +247,8 @@ Matériel sur rail DIN, à intégrer dans des coffrets et dans une baie.
 
 image::facade-satellite.drawio.svg[Façade d'un satellite{nbsp}: thermocouples, entrées 4-20{nbsp}mA, capteurs de flux et NG, réseau EtherCAT en M12 et alimentation,width=1000,align=center]
 
+Le capteur de flux thermique pourrait également être adressé par deux connecteurs M12, pour un jeu de 4 connecteurs correspondant au module ELM3704. L'usage serait déterminé lors de la configuration du système  
+
 [.notes]
 --
 * Thermocouples
@@ -289,13 +289,18 @@ Points à trancher avec l'IRT Jules Verne.
 
 ////
 
-=== Points à trancher
+=== Points en suspend
 
 [%step]
-* Blocs d'alimentation externes{nbsp}: modèle, puissance et connecteur{nnbsp}?
-* Façade{nbsp}: connecteur du capteur Hukx{nnbsp}?
-* ELM3704{nbsp}: deux capteurs de flux, ou un capteur de flux et les capteurs NG{nnbsp}?
-* Capteur NG{nbsp}: fiche technique (câblage 2, 3 ou 4{nbsp}fils, courant de mesure){nnbsp}?
+* Blocs d'alimentation externes{nbsp}: modèle, puissance et connecteur 
+* Entrés de mesures sur module ELM3704
+** Type de connecteur(s) pour le capteur de flux thermique Hukx{nnbsp}?
+** Deux capteurs de flux, ou un capteur de flux et deux capteurs NG{nnbsp}?
+
+{nbsp}
+
+[%step]
+*Un connecteur par entrée du module combiné  à deux connecteur pour le capteur de flux pourrait laisser une marge de manœuvre opérationnelle.*
 
 
 [appendix]
