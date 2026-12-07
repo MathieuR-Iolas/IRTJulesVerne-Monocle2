@@ -70,7 +70,7 @@ Un contrôleur en baie, cinq satellites EtherCAT identiques en deux branches.
 
 === Topologie
 
-image::architecture.drawio.svg[Architecture DAQ{nbsp}: contrôleur central et deux branches de satellites,height=440,align=center]
+image::monocle2-archi-beckhoff.drawio.svg[Architecture DAQ{nbsp}: contrôleur en baie, satellite central et deux branches de satellites,height=500,align=center]
 
 [.columns]
 === Contrôleur
