@@ -70,29 +70,28 @@ Un contrôleur en baie, cinq satellites EtherCAT identiques en deux branches.
 
 === Topologie
 
-image::monocle2-archi-beckhoff.drawio.svg[Architecture DAQ{nbsp}: contrôleur en baie, satellite central et deux branches de satellites,height=500,align=center]
+image::architecture.drawio.svg[Architecture DAQ{nbsp}: contrôleur en baie, satellite central et deux branches de satellites,height=500,align=center]
 
 [.columns]
 === Contrôleur
 
 [.column.is-half]
 --
-image::architecture-config-controleur.drawio.svg[Modules du contrôleur,height=300]
+image::architecture-config-controleur.drawio.svg[Modules du contrôleur,height=430]
 --
 
 [.column]
 --
 [cols="1,3"]
 |===
-|CX9420
+|CX9240
 |Contrôleur, en baie
-
-|ED1008
-|Arrêt d'urgence (relecture)
 
 |EK1122
 |Un port par branche
 |===
+
+La baie accueille aussi l'agrégateur OPC UA.
 
 Pas de voie de mesure{nbsp}: celles du poste central passent sur un satellite central, identique aux autres.
 --
@@ -118,8 +117,11 @@ image::architecture-config-satellite.drawio.svg[Modules d'un satellite,height=43
 |EL3078
 |4 pressions, 4 débits
 
-|ELM3702
+|ELM3704
 |Hukx{nbsp}: flux et TC type T
+
+|ED1008
+|arrêt d'urgence (relecture)
 
 |ED2008
 |buzzer, verrine
@@ -134,7 +136,7 @@ image::architecture-config-satellite.drawio.svg[Modules d'un satellite,height=43
 * Un patch Hukx par satellite{nbsp}: une thermopile qui convertit un flux de chaleur en tension.
 * Signal faible{nbsp}: environ 13{nbsp}mV pour 1{nbsp}kW/m², 100{nbsp}mV à pleine échelle.
 * Un thermocouple intégré au patch permet de compenser l'effet de la température.
-* Les deux mesures vont sur l'ELM3702 (2{nbsp}voies, 24{nbsp}bits){nbsp}: le flux en millivolts et le thermocouple intégré.
+* Les deux mesures vont sur l'ELM3704 (4{nbsp}voies, 24{nbsp}bits){nbsp}: le flux en millivolts et le thermocouple intégré.
 * Principe détaillé en annexe.
 
 === Le réchauffeur du capteur
@@ -161,11 +163,11 @@ Besoin{nbsp}: une voie de type pont de Wheatstone par satellite, capteur à 3{nb
 
 |ELM3702
 |2
-|Tous ponts, mV et TC{nbsp}: un 2^e^ ELM3702, comme le Hukx
+|Tous ponts, mV et TC{nbsp}: module à ajouter
 
 |ELM3704
 |4
-|Même famille, pas de quart de pont 1{nnbsp}000{nbsp}Ω
+|Celui du Hukx, 2{nbsp}voies libres{nnbsp}; pas de quart de pont 1{nnbsp}000{nbsp}Ω
 
 |ELM3504
 |4
