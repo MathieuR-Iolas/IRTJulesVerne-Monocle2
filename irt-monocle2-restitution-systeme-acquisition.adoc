@@ -38,7 +38,7 @@ Deux options étudiées{nbsp}: matériel NI et matériel Beckhoff.
 
 |*Coût*
 |≈{nbsp}5{nbsp}k€ pour le seul contrôleur (cRIO et modules)
-|≈{nbsp}4,4{nbsp}k€ avec les 4{nbsp}satellites
+|≈{nbsp}11{nbsp}k€ avec les 5{nbsp}satellites
 
 |*Serveur OPC UA*
 |Développement spécifique (sur la base d'un toolkit)
@@ -115,19 +115,17 @@ image::architecture-config-satellite.drawio.svg[Modules d'un satellite,height=43
 |8{nbsp}thermocouples type K
 
 |EL3078
-|4 pressions, 4 débits
+|4 pressions, 4 débits en 4-20{nbsp}mA
 
 |ELM3704
 |Hukx{nbsp}: flux et TC type T
 
 |ED1008
-|arrêt d'urgence (relecture)
+|Arrêt d'urgence (relecture)
 
 |ED2008
-|buzzer, verrine
+|Buzzer, verrine
 
-|_à définir_
-|réchauffeur du Hukx
 |===
 --
 
@@ -139,46 +137,9 @@ image::architecture-config-satellite.drawio.svg[Modules d'un satellite,height=43
 * Les deux mesures vont sur l'ELM3704 (4{nbsp}voies, 24{nbsp}bits){nbsp}: le flux en millivolts et le thermocouple intégré.
 * Principe détaillé en annexe.
 
-=== Le réchauffeur du capteur
-
-Usage préconisé{nbsp}: injecter un échelon de chauffe et vérifier la réponse du capteur.
-
-* Chauffe sous environ 12{nbsp}V, un patch par satellite.
-* Piste à valider avec Beckhoff{nbsp}: alimentation 12{nbsp}V dédiée, étage de puissance (relais statique, MOSFET), commandé par une sortie numérique (PWM) ou analogique.
-* À éclaircir{nbsp}: courant et puissance de chauffe, régulation, isolement, sécurité.
-* Non compris dans le budget actuel.
-
 [%step]
-*Quel usage voulez-vous faire du réchauffeur{nnbsp}?*
+*Le réchauffeur du capteur n'est pas mis en oeuvre*
 
-=== Parenthèse{nbsp}: le capteur NG
-
-Besoin{nbsp}: une voie de type pont de Wheatstone par satellite, capteur à 3{nbsp}fils.
-
-[cols="2,1,7",options="header"]
-|===
-|Module
-|Voies
-|Remarque
-
-|ELM3702
-|2
-|Tous ponts, mV et TC{nbsp}: module à ajouter
-
-|ELM3704
-|4
-|Celui du Hukx, 2{nbsp}voies libres{nnbsp}; pas de quart de pont 1{nnbsp}000{nbsp}Ω
-
-|ELM3504
-|4
-|Seul à couvrir le quart de pont 1{nnbsp}000{nbsp}Ω
-
-|EL3351
-|1
-|Pont complet seulement
-|===
-
-Laissé de côté{nbsp}: module à ajouter quand on connaîtra le capteur.
 
 === Modèle de licence TwinCAT
 
@@ -200,15 +161,15 @@ Laissé de côté{nbsp}: module à ajouter quand on connaîtra le capteur.
 
 |Contrôleur en baie (modules et licences)
 |1
-|_à réestimer_
+|≈{nbsp}900{nbsp}€
 
 |Satellite (coupleur et modules d'entrée)
 |5
-|≈{nbsp}750{nbsp}€ pièce
+|≈{nbsp}2000{nbsp}€ pièce
 
 |*Configuration totale*
 |
-|*_à réestimer_*
+|*≈{nbsp}10900{nbsp}€*
 |===
 
 * Matériel Beckhoff seul, licences comprises{nnbsp}; baie, coffrets, blocs d'alimentation, réchauffeur et module du capteur NG non compris.
@@ -228,6 +189,7 @@ Matériel sur rail DIN, à intégrer dans des coffrets et dans une baie.
 ** Ordre de grandeur 30{nbsp}W par satellite (matériel Beckhoff seul).
 ** Pas encore comptée{nbsp}: l'alimentation des conditionneurs Keyence, a priori par les satellites.
 
+////
 === Alimentation{nbsp}: les pistes
 
 [cols="2,2,3",options="header"]
@@ -236,19 +198,21 @@ Matériel sur rail DIN, à intégrer dans des coffrets et dans une baie.
 |Atouts
 |Limites
 
-|*Bloc externe par coffret*
+|*Transformateur externe par coffret*
 |Simple, pas de 230{nbsp}V dans les coffrets
-|Un bloc et une prise secteur par coffret
+|Un transformateur et une prise secteur par coffret
 
-|*230{nbsp}V le long de l'EtherCAT*
-|Une seule arrivée secteur
-|50{nbsp}Hz près du réseau, courant chaîné entre coffrets
+|*Transformateur 230{nbsp}V dans le coffret*
+|Câble secteur standard
+|Présence 230{nbsp}V dans le coffret, volume additionnel dans le coffret
 
 |*Batterie*
 |Secours ou source principale
 |Autonomie à fixer (12 à 24{nbsp}h{nnbsp}?), recharge entre deux essais
 |===
+////
 
+////
 === PoE{nbsp}: piste écartée
 
 * EtherCAT ne traverse pas un switch PoE standard{nbsp}: il faut un injecteur par satellite dans le coffret du contrôleur, et un splitter dans chaque satellite.
@@ -257,8 +221,9 @@ Matériel sur rail DIN, à intégrer dans des coffrets et dans une baie.
 
 [%step]
 *Conclusion{nbsp}: plus simple de tirer un câble d'alimentation à côté d'un RJ45 standard.*
+////
 
-=== Bloc externe par coffret{nbsp}: piste retenue
+=== Transformateur externe{nbsp}: piste retenue
 
 * Un bloc d'alimentation externe par satellite, du type chargeur de PC portable.
 * Le coffret reçoit du 24{nbsp}V continu{nbsp}: pas de 230{nbsp}V ni de transformateur à l'intérieur.
@@ -270,7 +235,7 @@ Matériel sur rail DIN, à intégrer dans des coffrets et dans une baie.
 
 === Connectique en façade d'un satellite
 
-image::facade-satellite.drawio.svg[Façade d'un satellite{nbsp}: thermocouples, pression, débit, capteur de flux, réseau et alimentation,width=1000,align=center]
+image::facade-satellite.drawio.svg[Façade d'un satellite{nbsp}: thermocouples, pression, débit, capteur de flux, réseau EtherCAT en M12 et alimentation,width=1000,align=center]
 
 [.notes]
 --
@@ -284,7 +249,8 @@ image::facade-satellite.drawio.svg[Façade d'un satellite{nbsp}: thermocouples, 
 ** Quelques millivolts, à traiter avec soin
 ** Son thermocouple intégré et capteur de flux{nbsp}: mêmes précautions, rallonge en alliage T.
 * Réseau
-** Deux RJ45 EtherCAT par satellite{nnbsp}; le dernier de la branche n'en utilise qu'un.
+** Deux embases M12 code D (EtherCAT, 4 broches) par satellite{nnbsp}; le dernier de la branche n'en utilise qu'une.
+** Côté baie, l'EK1122 reste en RJ45{nbsp}: câbles M12 code D vers RJ45.
 ** Le sélecteur d'ID de l'EC1101 identifie chaque satellite, quelle que soit sa place dans la chaîne.
 * Alimentation
 ** Embase 24{nbsp}V continu, pour le bloc externe.
