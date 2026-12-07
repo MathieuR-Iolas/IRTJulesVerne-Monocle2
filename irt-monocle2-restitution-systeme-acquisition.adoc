@@ -38,7 +38,7 @@ Deux options étudiées{nbsp}: matériel NI et matériel Beckhoff.
 
 |*Coût*
 |≈{nbsp}5{nbsp}k€ par satellite (châssis cRIO ou cDAQ et modules)
-|≈{nbsp}11{nbsp}k€ avec les 5{nbsp}satellites
+|≈{nbsp}14{nbsp}k€ avec les 5{nbsp}satellites
 
 |*Serveur OPC UA*
 |Développement spécifique (sur la base d'un toolkit)
@@ -171,19 +171,20 @@ image::architecture-config-satellite.drawio.svg[Modules d'un satellite,height=43
 
 |Contrôleur en baie (modules et licences)
 |1
-|≈{nbsp}900{nbsp}€
+|≈{nbsp}1{nnbsp}600{nbsp}€
 
 |Satellite (coupleur et modules d'entrée)
 |5
-|≈{nbsp}2000{nbsp}€ pièce
+|≈{nbsp}2{nnbsp}500{nbsp}€ pièce
 
 |*Configuration totale*
 |
-|*≈{nbsp}10900{nbsp}€*
+|*≈{nbsp}14{nnbsp}100{nbsp}€*
 |===
 
-* Matériel Beckhoff seul, licences comprises{nnbsp}; baie, coffrets, blocs d'alimentation et réchauffeur non compris.
-* Délais{nbsp}: 2 à 4{nbsp}semaines pour les modules, 7{nbsp}semaines pour le contrôleur.
+* Devis Beckhoff du 07/12/2026, arrondi à la centaine supérieure{nbsp}: matériel et licences, port en sus{nnbsp}; baie, coffrets, blocs d'alimentation et réchauffeur non compris.
+* Devis valable jusqu'au 31/12/2026{nbsp}: nouveaux tarifs au 1^er^{nbsp}janvier 2027.
+* Délais{nbsp}: 2 à 3{nbsp}semaines pour les modules (5 à 6 pour l'ELM3704), 7 à 8{nbsp}semaines pour le contrôleur.
 
 == Mise en coffret
 
